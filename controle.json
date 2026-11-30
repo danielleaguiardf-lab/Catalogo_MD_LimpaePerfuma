@@ -1,7 +1,7 @@
 {
- "versao": "2026-11-28T16:16:36.676Z",
+ "versao": "2026-11-30T16:30:14.226Z",
  "black": {
-  "ativo": true,
+  "ativo": false,
   "ateOff": 25,
   "inicio": "2026-11-28",
   "fim": "2026-11-29",
@@ -18,9 +18,9 @@
    "nome": "Kit Casa Completa",
    "tipo": "dia",
    "inicio": "2026-11-27",
-   "fim": "2026-11-27",
-   "status": "ativo",
-   "desconto": 13,
+   "fim": "2026-12-31",
+   "status": "oculto",
+   "desconto": 8,
    "itens": [
     {
      "id": "desinfetante-500",
@@ -50,7 +50,7 @@
   {
    "id": "bf-roupa-limpa",
    "nome": "Kit Roupa Limpa",
-   "tipo": "dia",
+   "tipo": "catalogo",
    "inicio": "2026-11-27",
    "fim": "2026-11-27",
    "status": "ativo",
@@ -104,9 +104,9 @@
    "nome": "Kit Cozinha Limpa",
    "tipo": "dia",
    "inicio": "2026-11-23",
-   "fim": "2026-11-23",
+   "fim": "2026-12-31",
    "status": "ativo",
-   "desconto": 12.5,
+   "desconto": 10,
    "itens": [
     {
      "id": "multiuso",
@@ -128,11 +128,11 @@
   {
    "id": "bf-banheiro-cheiroso",
    "nome": "Kit Banheiro Cheiroso",
-   "tipo": "dia",
+   "tipo": "catalogo",
    "inicio": "2026-11-26",
-   "fim": "2026-11-26",
+   "fim": "2026-12-31",
    "status": "ativo",
-   "desconto": 12.5,
+   "desconto": 8,
    "itens": [
     {
      "id": "limpa-limo",
@@ -149,7 +149,8 @@
    ],
    "limite": 3,
    "restam": null,
-   "preco": null
+   "preco": null,
+   "complemento": false
   },
   {
    "id": "bf-lavanderia-black",
@@ -204,9 +205,9 @@
    "nome": "Kit Lavanderia MGD",
    "tipo": "catalogo",
    "inicio": "2026-11-20",
-   "fim": "2026-11-27",
+   "fim": "2026-12-31",
    "status": "ativo",
-   "desconto": 12,
+   "desconto": 6,
    "itens": [
     {
      "id": "sabao-liquido-ariex",
@@ -230,9 +231,9 @@
    "nome": "Kit Limpeza Econômico",
    "tipo": "catalogo",
    "inicio": "2026-11-20",
-   "fim": "2026-11-27",
+   "fim": "2026-12-31",
    "status": "ativo",
-   "desconto": 12,
+   "desconto": 8,
    "itens": [
     {
      "id": "limpa-limo",
@@ -260,9 +261,9 @@
    "nome": "Kit Casa Perfumada",
    "tipo": "catalogo",
    "inicio": "2026-11-20",
-   "fim": "2026-11-27",
+   "fim": "2026-12-31",
    "status": "ativo",
-   "desconto": 12,
+   "desconto": 8,
    "itens": [
     {
      "id": "alcool-perfumado",
@@ -284,9 +285,9 @@
   {
    "id": "bf-kit-panos",
    "nome": "Kit Panos",
-   "tipo": "semana",
+   "tipo": "catalogo",
    "inicio": "2026-11-28",
-   "fim": "2026-11-29",
+   "fim": "2026-12-31",
    "status": "ativo",
    "desconto": 5,
    "itens": [
@@ -306,7 +307,7 @@
    "limite": null,
    "restam": null,
    "preco": null,
-   "complemento": false
+   "complemento": true
   },
   {
    "id": "sd-casa-completa",
@@ -436,16 +437,16 @@
  "avulsos": {
   "multiuso": {
    "status": "ativo",
-   "modo": "saldao",
+   "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 3.1,
    "precoSaldao": null
   },
   "desinfetante-500": {
    "status": "ativo",
-   "modo": "saldao",
+   "modo": "normal",
    "preco": null,
    "precoBlack": null,
    "promo": false,
@@ -454,11 +455,11 @@
   },
   "limpa-limo": {
    "status": "ativo",
-   "modo": "saldao",
+   "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 6,
    "precoSaldao": 6
   },
   "agua-sanitaria-2l": {
@@ -472,7 +473,7 @@
   },
   "desinfetante": {
    "status": "ativo",
-   "modo": "saldao",
+   "modo": "normal",
    "preco": null,
    "precoBlack": null,
    "promo": false,
@@ -508,7 +509,7 @@
   },
   "alcool-perfumado": {
    "status": "ativo",
-   "modo": "saldao",
+   "modo": "normal",
    "preco": null,
    "precoBlack": null,
    "promo": false,
@@ -520,8 +521,8 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 18,
    "precoSaldao": null
   },
   "detergente-5l": {
@@ -610,8 +611,8 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 5.5,
    "precoSaldao": null
   },
   "capa-rodo": {
