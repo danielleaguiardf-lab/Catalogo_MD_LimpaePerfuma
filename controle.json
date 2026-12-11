@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-11T04:17:08.014Z",
+ "versao": "2026-12-11T04:21:36.958Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -454,7 +454,7 @@
    "precoSaldao": null
   },
   "limpa-limo": {
-   "status": "esgotado",
+   "status": "ativo",
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
