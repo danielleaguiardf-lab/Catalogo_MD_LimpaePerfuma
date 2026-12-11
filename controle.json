@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-07T12:01:18.265Z",
+ "versao": "2026-12-11T04:17:08.014Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -206,7 +206,7 @@
    "tipo": "catalogo",
    "inicio": "2026-11-20",
    "fim": "2026-12-12",
-   "status": "ativo",
+   "status": "oculto",
    "desconto": 6,
    "itens": [
     {
@@ -562,7 +562,7 @@
    "precoSaldao": null
   },
   "sabao-po": {
-   "status": "ativo",
+   "status": "oculto",
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
@@ -571,7 +571,7 @@
    "precoSaldao": null
   },
   "sabao-liquido-ariex": {
-   "status": "ativo",
+   "status": "oculto",
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
@@ -580,7 +580,7 @@
    "precoSaldao": null
   },
   "amaciante-omex": {
-   "status": "ativo",
+   "status": "oculto",
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
