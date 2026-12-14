@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-11T04:21:36.958Z",
+ "versao": "2026-12-14T02:39:06.962Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -130,9 +130,9 @@
    "nome": "Kit Banheiro Cheiroso",
    "tipo": "catalogo",
    "inicio": "2026-11-26",
-   "fim": "2026-12-05",
-   "status": "esgotado",
-   "desconto": 8,
+   "fim": "2026-12-19",
+   "status": "ativo",
+   "desconto": 5,
    "itens": [
     {
      "id": "limpa-limo",
@@ -231,9 +231,9 @@
    "nome": "Kit Limpeza Econômico",
    "tipo": "catalogo",
    "inicio": "2026-11-20",
-   "fim": "2026-12-05",
-   "status": "esgotado",
-   "desconto": 8,
+   "fim": "2026-12-19",
+   "status": "ativo",
+   "desconto": 5,
    "itens": [
     {
      "id": "limpa-limo",
@@ -261,7 +261,7 @@
    "nome": "Kit Casa Perfumada",
    "tipo": "catalogo",
    "inicio": "2026-11-20",
-   "fim": "2026-12-05",
+   "fim": "2026-12-19",
    "status": "ativo",
    "desconto": 8,
    "itens": [
@@ -287,7 +287,7 @@
    "nome": "Kit Panos",
    "tipo": "catalogo",
    "inicio": "2026-11-28",
-   "fim": "2026-12-05",
+   "fim": "2026-12-19",
    "status": "ativo",
    "desconto": 5,
    "itens": [
@@ -440,7 +440,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": true,
+   "promo": false,
    "precoPromo": 3.1,
    "precoSaldao": null
   },
@@ -449,7 +449,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": true,
+   "promo": false,
    "precoPromo": 3.1,
    "precoSaldao": null
   },
@@ -458,7 +458,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
+   "promo": true,
    "precoPromo": 6,
    "precoSaldao": 6
   },
@@ -467,8 +467,8 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 5.6,
    "precoSaldao": null
   },
   "desinfetante": {
@@ -476,8 +476,8 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 8.5,
    "precoSaldao": 8.2
   },
   "amaciante-2l": {
@@ -512,8 +512,8 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
-   "precoPromo": null,
+   "promo": true,
+   "precoPromo": 13.9,
    "precoSaldao": 13
   },
   "limpa-aluminio": {
@@ -539,7 +539,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": true,
+   "promo": false,
    "precoPromo": 27.9,
    "precoSaldao": null
   },
@@ -548,7 +548,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": true,
+   "promo": false,
    "precoPromo": 35,
    "precoSaldao": null
   },
@@ -557,7 +557,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": true,
+   "promo": false,
    "precoPromo": 36,
    "precoSaldao": null
   },
@@ -611,7 +611,7 @@
    "modo": "normal",
    "preco": null,
    "precoBlack": null,
-   "promo": false,
+   "promo": true,
    "precoPromo": 5.5,
    "precoSaldao": null
   },
