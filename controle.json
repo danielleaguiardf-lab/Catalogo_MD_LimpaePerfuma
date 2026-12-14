@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14T02:39:06.962Z",
+ "versao": "2026-12-14T02:57:59.283Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -155,7 +155,7 @@
   {
    "id": "bf-lavanderia-black",
    "nome": "Kit Lavanderia Black Friday",
-   "tipo": "dia",
+   "tipo": "catalogo",
    "inicio": "2026-11-27",
    "fim": "2026-11-27",
    "status": "ativo",
@@ -307,7 +307,7 @@
    "limite": null,
    "restam": null,
    "preco": null,
-   "complemento": true
+   "complemento": false
   },
   {
    "id": "sd-casa-completa",
@@ -410,11 +410,11 @@
   {
    "id": "sd-lavanderia-mgd",
    "nome": "Kit Lavanderia MGD",
-   "tipo": "semana",
+   "tipo": "catalogo",
    "inicio": "2026-11-28",
-   "fim": "2026-11-29",
+   "fim": "2026-12-19",
    "status": "ativo",
-   "desconto": 25,
+   "desconto": 10,
    "itens": [
     {
      "id": "sabao-liquido-omex",
