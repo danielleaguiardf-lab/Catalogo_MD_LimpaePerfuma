@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14T02:57:59.283Z",
+ "versao": "2026-12-16T02:48:26.688Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -154,23 +154,19 @@
   },
   {
    "id": "bf-lavanderia-black",
-   "nome": "Kit Lavanderia Black Friday",
+   "nome": "Kit Lavanderia Essencial",
    "tipo": "catalogo",
-   "inicio": "2026-11-27",
-   "fim": "2026-11-27",
+   "inicio": "2026-12-27",
+   "fim": "2027-01-02",
    "status": "ativo",
-   "desconto": 30,
+   "desconto": 10,
    "itens": [
     {
      "id": "sabao-liquido-omex",
      "qtd": 1
     },
     {
-     "id": "amaciante-soft",
-     "qtd": 1
-    },
-    {
-     "id": "agua-sanitaria-5l",
+     "id": "amaciante-aconchego",
      "qtd": 1
     }
    ],
@@ -312,11 +308,11 @@
   {
    "id": "sd-casa-completa",
    "nome": "Kit Casa Completa",
-   "tipo": "semana",
-   "inicio": "2026-11-28",
-   "fim": "2026-11-29",
+   "tipo": "catalogo",
+   "inicio": "2026-12-20",
+   "fim": "2026-12-26",
    "status": "ativo",
-   "desconto": 15,
+   "desconto": 8,
    "itens": [
     {
      "id": "desinfetante",
@@ -331,7 +327,7 @@
      "qtd": 1
     },
     {
-     "id": "sabao-liquido-ariex",
+     "id": "sabao-liquido-omex",
      "qtd": 1
     },
     {
@@ -354,11 +350,11 @@
   {
    "id": "sd-banheiro-cheiroso",
    "nome": "Kit Banheiro Cheiroso",
-   "tipo": "semana",
-   "inicio": "2026-11-28",
-   "fim": "2026-11-29",
+   "tipo": "catalogo",
+   "inicio": "2026-12-20",
+   "fim": "2026-12-26",
    "status": "ativo",
-   "desconto": 16,
+   "desconto": 5,
    "itens": [
     {
      "id": "limpa-limo",
@@ -382,36 +378,10 @@
    "preco": null
   },
   {
-   "id": "sd-lavanderia-economica",
-   "nome": "Kit Lavanderia Econômica",
-   "tipo": "semana",
-   "inicio": "2026-11-28",
-   "fim": "2026-11-29",
-   "status": "ativo",
-   "desconto": 10,
-   "itens": [
-    {
-     "id": "amaciante-2l",
-     "qtd": 2
-    },
-    {
-     "id": "agua-sanitaria-5l",
-     "qtd": 1
-    },
-    {
-     "id": "multiuso",
-     "qtd": 2
-    }
-   ],
-   "limite": null,
-   "restam": null,
-   "preco": null
-  },
-  {
    "id": "sd-lavanderia-mgd",
    "nome": "Kit Lavanderia MGD",
    "tipo": "catalogo",
-   "inicio": "2026-11-28",
+   "inicio": "2026-12-20",
    "fim": "2026-12-19",
    "status": "ativo",
    "desconto": 10,
@@ -478,7 +448,15 @@
    "precoBlack": null,
    "promo": true,
    "precoPromo": 8.5,
-   "precoSaldao": 8.2
+   "precoSaldao": 8.2,
+   "aromas": [
+    "Lavanda",
+    "Floral",
+    "Dowex",
+    "Talco",
+    "Atrative",
+    "Nature"
+   ]
   },
   "amaciante-2l": {
    "status": "ativo",
@@ -505,7 +483,11 @@
    "precoBlack": null,
    "promo": false,
    "precoPromo": null,
-   "precoSaldao": null
+   "precoSaldao": null,
+   "aromas": [
+    "Dowex",
+    "Cerejeira"
+   ]
   },
   "alcool-perfumado": {
    "status": "ativo",
@@ -625,5 +607,31 @@
    "precoBlack": null
   }
  },
- "dadosUrl": "https://script.google.com/macros/s/AKfycbxwX8z8yjRuXqPx2Ls-sf2JqNrRULf0pFgZ15KEjf8DDHA38Yjl-MEC8zE1q8fmiIx7Mw/exec"
+ "dadosUrl": "https://script.google.com/macros/s/AKfycbxwX8z8yjRuXqPx2Ls-sf2JqNrRULf0pFgZ15KEjf8DDHA38Yjl-MEC8zE1q8fmiIx7Mw/exec",
+ "shipping": [
+  {
+   "city": "Itapevi",
+   "fee": 5,
+   "freeFrom": null,
+   "freeAbove": 30
+  },
+  {
+   "city": "Jandira",
+   "fee": 5,
+   "freeFrom": null,
+   "freeAbove": null
+  },
+  {
+   "city": "Barueri",
+   "fee": 12,
+   "freeFrom": null,
+   "freeAbove": null
+  },
+  {
+   "city": "Cotia",
+   "fee": 12,
+   "freeFrom": null,
+   "freeAbove": null
+  }
+ ]
 }
