@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-16T02:48:26.688Z",
+ "versao": "2026-12-16T12:38:08.720Z",
  "black": {
   "ativo": false,
   "ateOff": 25,
@@ -349,7 +349,7 @@
   },
   {
    "id": "sd-banheiro-cheiroso",
-   "nome": "Kit Banheiro Cheiroso",
+   "nome": "Kit Banheiro Essencial",
    "tipo": "catalogo",
    "inicio": "2026-12-20",
    "fim": "2026-12-26",
@@ -381,7 +381,7 @@
    "id": "sd-lavanderia-mgd",
    "nome": "Kit Lavanderia MGD",
    "tipo": "catalogo",
-   "inicio": "2026-12-20",
+   "inicio": "2026-12-13",
    "fim": "2026-12-19",
    "status": "ativo",
    "desconto": 10,
