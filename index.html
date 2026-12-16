@@ -479,6 +479,22 @@ main{padding-block:18px 120px}
 /* admin: produtos com margem */
 .adm-av2{border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:8px}
 .adm-av2:last-child{border-bottom:0}
+.av-ar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.av-ar>b{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.2px;margin-right:2px}
+.ar-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 4px 3px 10px;font-size:.85rem}
+.ar-chip button{border:0;background:transparent;color:var(--danger);font-weight:800;min-width:28px;min-height:28px;border-radius:50%}
+.ar-add{display:inline-flex;gap:6px;align-items:center}
+.ar-add input{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;min-height:36px;width:150px;font:inherit;font-size:.88rem}
+.ar-add button,.ar-reset{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:36px;padding:0 10px;font-weight:700;font-size:.85rem}
+.ar-reset{color:var(--muted)}
+.fr-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0}
+.fr-row:last-of-type{border-bottom:0}
+.fr-row label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.2px}
+.fr-row input:not([type=checkbox]){border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;min-height:40px;width:100%;min-width:0;font:inherit;font-size:.9rem;text-transform:none;color:var(--ink)}
+.fr-row input:disabled{opacity:.45}
+.fr-row .fr-on{flex-direction:row;align-items:center;gap:6px;min-height:40px;text-transform:none;font-size:.85rem;color:var(--ink)}
+.fr-row .fr-on input{width:18px;height:18px;accent-color:#16B3A0}
+@media (max-width:560px){.fr-row{grid-template-columns:1fr 1fr;gap:6px 8px}.fr-row .rm{grid-column:1/-1;justify-self:end;min-height:32px;font-size:.85rem}}
 .av-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.av-top small{color:var(--muted)}
 .av-now{margin-left:auto;font-size:.85rem;color:var(--muted)}.av-now b{color:var(--navy);font-size:1rem}
 .av-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -505,7 +521,8 @@ var LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAA
 var DATA = JSON.parse(document.getElementById("catalog-data").textContent);
 
 /* ---------- black friday: controle (kits do dia, avulsos, frete) ---------- */
-var BASE = { products: DATA.products };
+var BASE = { products: DATA.products, shipping: jclone(DATA.shipping || []) };
+var BASE_AROMAS = {}; DATA.products.forEach(function(p){ BASE_AROMAS[p.id] = (p.aromas || []).slice(); });
 var DEFAULT_CTRL = DATA.controle;
 var CTRL = jclone(DEFAULT_CTRL);
 var ADMIN_DRAFT_KEY = "md-admin-rascunho-v1";
@@ -545,7 +562,11 @@ function kitTag(k, t){
   if (k.fim === t) return "Último dia";
   return (k.tipo === "dia" ? "Kit do dia" : blackOn() ? evShort() : "Oferta") + " · até " + ddmm(k.fim);
 }
+function aromasBase(id){ return (BASE_AROMAS[id] || []).slice(); }
+function aromasDe(id){ var c = (CTRL.avulsos || {})[id]; return c && Array.isArray(c.aromas) ? c.aromas.slice() : aromasBase(id); }
+function applyAromas(){ BASE.products.forEach(function(b){ b.aromas = aromasDe(b.id); }); }
 function build(){
+  applyAromas();
   var bon = blackOn(), t = todayKey(), out = [];
   var kits = (CTRL.kits || []).filter(function(k){ return kitVisivel(k, t); });
   var rank = { dia: 0, semana: 1, catalogo: 2 };
@@ -591,7 +612,7 @@ function buildRest(bon, out){
     out.push(p);
   });
   DATA.products = out;
-  var sh = CTRL.shipping || null; if (sh) DATA.shipping = sh;
+  DATA.shipping = jclone(Array.isArray(CTRL.shipping) && CTRL.shipping.length ? CTRL.shipping : BASE.shipping).filter(function(r){ return r && r.city; });
 }
 function addonProd(){ for (var x = 0; x < DATA.products.length; x++){ var p = DATA.products[x]; if (p.addon && p.available !== false) return p; } return null; }
 function addonQty(){ var a = addonProd(); if (!a) return 0; var it = cart[cartKey(a.id, "")]; return it ? it.qty : 0; }
@@ -696,6 +717,7 @@ function cartItems(){
     }
     var p = byId(it.id);
     if (!p || it.qty <= 0) return;
+    if (!p.isKit && it.aroma && it.aroma !== "Sem preferência" && (p.aromas || []).length && p.aromas.indexOf(it.aroma) < 0) return;
     var up = unitPrice(p, productQty(it.id, cart));
     out.push({ key: k, p: p, aroma: it.aroma, qty: it.qty, unit: up, total: up * it.qty });
   });
@@ -790,7 +812,9 @@ function renderShell(){
   var perks = [];
   var itapevi = shippingFor("Itapevi");
   var fa = (DATA.shipping || []).map(function(r){ return r.freeAbove; }).filter(function(v){ return v != null; });
+  var frc = (DATA.shipping || []).filter(function(r){ return r.freeAbove != null && r.city; });
   if (fa.length && fa.length === DATA.shipping.length && fa.every(function(v){ return v === fa[0]; })) perks.push("Frete grátis acima de " + money(fa[0]));
+  else if (!blackOn() && frc.length) perks.push("Frete grátis: " + frc.map(function(r){ return r.city + " acima de " + money(r.freeAbove); }).join(" · "));
   else if (itapevi && itapevi.freeFrom) perks.push("Frete grátis em Itapevi a partir de " + itapevi.freeFrom + " un.");
   else if (blackOn() && blackCfg().freteGratisAcima){ var fg = blackCfg().freteGratisAcima; perks.push("Frete grátis: " + Object.keys(fg).map(function(c){ return c + " acima de " + money(fg[c]); }).join(" · ")); }
   else if (itapevi && itapevi.freeAbove) perks.push("Frete grátis em Itapevi acima de " + money(itapevi.freeAbove));
@@ -1780,7 +1804,34 @@ function avRow(p){
       '<label>Black Friday<input data-a="precoBlack" inputmode="decimal" value="' + esc(money2(bp)) + '">' + off(bp) + '</label>' +
       '<label>Saldão<input data-a="precoSaldao" inputmode="decimal" value="' + esc(money2(sp)) + '">' + off(sp) + '</label>' +
       '<label><span><input type="checkbox" data-a="promo"' + (c.promo ? " checked" : "") + '> Promoção</span><input data-a="precoPromo" inputmode="decimal" placeholder="R$" value="' + esc(money2(c.precoPromo)) + '">' + off(c.precoPromo ? +c.precoPromo : null) + '</label>' +
-    '</div>' + mgHtml(now, cost) + '</div>';
+    '</div>' + aromaEd(p, c) + mgHtml(now, cost) + '</div>';
+}
+function aromaEd(p, c){
+  var list = Array.isArray(c.aromas) ? c.aromas : aromasBase(p.id);
+  return '<div class="av-ar"><b>Aromas</b>' +
+    (list.length ? list.map(function(a, i){ return '<span class="ar-chip">' + esc(a) + '<button type="button" data-aract="rm" data-ari="' + i + '" aria-label="Tirar aroma ' + esc(a) + '">✕</button></span>'; }).join("") : '<span class="fine">sem aroma para escolher</span>') +
+    '<span class="ar-add"><input data-arnew placeholder="Novo aroma" aria-label="Novo aroma para ' + esc(p.name) + '"><button type="button" data-aract="add">+ Aroma</button></span>' +
+    (Array.isArray(c.aromas) ? '<button type="button" class="ar-reset" data-aract="reset">Voltar aos aromas originais</button>' : "") +
+  '</div>';
+}
+function freteRows(){
+  if (!Array.isArray(CTRL.shipping) || !CTRL.shipping.length) CTRL.shipping = jclone(BASE.shipping);
+  return CTRL.shipping;
+}
+function fretePanel(){
+  var rows = freteRows();
+  return '<div class="panel adm-fr"><h3>Frete por cidade</h3><p class="fine" style="margin:0">Taxa em branco = "a combinar no WhatsApp". Marque <b>Frete grátis</b> e informe o valor mínimo da compra. Desmarque para desligar o frete grátis daquela cidade.</p>' +
+    rows.map(function(r, i){
+      var on = r.freeAbove != null, val = on ? r.freeAbove : r.freeAboveSalvo;
+      return '<div class="fr-row" data-fri="' + i + '">' +
+        '<label>Cidade<input data-frf="city" value="' + esc(r.city || "") + '"></label>' +
+        '<label>Taxa de entrega (R$)<input data-frf="fee" inputmode="decimal" placeholder="a combinar" value="' + esc(money2(r.fee)) + '"></label>' +
+        '<label class="fr-on"><input type="checkbox" data-frf="on"' + (on ? " checked" : "") + '> Frete grátis</label>' +
+        '<label>Grátis acima de (R$)<input data-frf="freeAbove" inputmode="decimal" placeholder="ex.: 50"' + (on ? "" : " disabled") + ' value="' + esc(money2(val)) + '"></label>' +
+        '<button type="button" class="rm" data-fract="del" aria-label="Excluir cidade">✕ Excluir</button></div>';
+    }).join("") +
+    '<button class="btn ghost" id="adm-addcity" style="margin-top:8px">+ Cidade</button>' +
+    '<p class="fine" style="margin:6px 0 0">Durante o evento (Saldão/Black) ligado, os valores de frete grátis do evento acima têm prioridade nas cidades listadas lá.</p></div>';
 }
 function renderAdmin(){
   var root = document.getElementById("editor-root"), b = CTRL.black, fr = b.freteGratisAcima || {};
@@ -1799,12 +1850,13 @@ function renderAdmin(){
       Object.keys(fr).map(function(c){ return '<div class="field"><label>Frete grátis ' + esc(c) + ' acima de (R$)</label><input inputmode="decimal" data-fr="' + esc(c) + '" value="' + esc(fr[c]) + '"></div>'; }).join("") +
       '<label class="check"><input type="checkbox" data-b="montarKit"' + (CTRL.montarKit ? " checked" : "") + '> Mostrar "Monte seu kit"</label>' +
     '</div></div>' +
+    fretePanel() +
     '<div class="panel"><h3>Base de dados (planilha)</h3><p class="fine" style="margin:0">Cole aqui o endereço do Apps Script (termina em /exec). Depois baixe e publique o controle.json.</p>' +
       '<div class="field"><label>Endereço da planilha (Apps Script)</label><input data-b="dadosUrl" placeholder="https://script.google.com/macros/s/.../exec" value="' + esc(CTRL.dadosUrl || "") + '"></div>' +
       '<label class="check"><input type="checkbox" id="adm-notrack"' + (function(){ try { return localStorage.getItem("md-nao-registrar") === "1" ? " checked" : ""; } catch(e){ return ""; } })() + '> Não registrar as minhas visitas neste aparelho</label></div>' +
     '<h3 class="adm-h">Kits (' + CTRL.kits.length + ')</h3><div class="adm-kits">' + sorted.map(function(x){ return kitPanel(x.k, x.i); }).join("") + '</div>' +
     '<button class="btn ghost" id="adm-newkit">+ Novo kit</button>' +
-    '<h3 class="adm-h">Produtos avulsos</h3><p class="fine" style="margin:0"><b>Promoção:</b> marque "Promoção" e digite o preço promocional; o desconto (%) é calculado sozinho e o item aparece na tela inicial e em "Promoções exclusivas". "Preço Black" mostra o selo e o desconto; "Preço atual" vende pelo preço normal.</p>' +
+    '<h3 class="adm-h">Produtos avulsos</h3><p class="fine" style="margin:0"><b>Aromas:</b> toque no ✕ para tirar um aroma ou digite um novo e toque em <b>+ Aroma</b>. A mudança vale para o item avulso e para todos os kits que têm esse produto.<br><b>Promoção:</b> marque "Promoção" e digite o preço promocional; o desconto (%) é calculado sozinho e o item aparece na tela inicial e em "Promoções exclusivas". "Preço Black" mostra o selo e o desconto; "Preço atual" vende pelo preço normal.</p>' +
     '<div class="panel adm-avs">' + BASE.products.map(avRow).join("") + '</div>' +
   '</div></div>';
   root.querySelector(".adm").scrollTop = keepScroll;
@@ -1825,14 +1877,36 @@ function renderAdmin(){
     try { localStorage.removeItem(ADMIN_DRAFT_KEY); } catch(e){}
     usingDraft = false; CTRL = jclone(publishedCtrl || DEFAULT_CTRL); build(); renderAdmin();
   };
+  document.getElementById("adm-addcity").onclick = function(){ freteRows().push({ city: "", fee: null, freeFrom: null, freeAbove: null }); touch(); renderAdmin(); };
+  root.querySelectorAll("[data-arnew]").forEach(function(inp){ inp.onkeydown = function(e){ if (e.key === "Enter"){ e.preventDefault(); var b = inp.parentNode.querySelector('[data-aract="add"]'); if (b) b.click(); } }; });
   document.getElementById("adm-newkit").onclick = function(){
     var t = todayKey();
     CTRL.kits.push({ id: "kit-" + Date.now().toString(36), nome: "Novo kit", tipo: "dia", inicio: t, fim: t, status: "oculto", desconto: 10, itens: [{ id: BASE.products[0].id, qtd: 1 }], limite: null, restam: null, preco: null });
     touch(); renderAdmin();
   };
 }
+var _renderAdmin0 = renderAdmin, _raBusy = false;
+renderAdmin = function(){ if (_raBusy){ setTimeout(renderAdmin, 0); return; } _raBusy = true; try { _renderAdmin0(); } finally { _raBusy = false; } };
 function ctrlText(){ var c = jclone(CTRL); c.versao = new Date().toISOString(); return JSON.stringify(c, null, 1); }
 function adminClick(e){
+  var ab = e.target.closest("[data-aract]");
+  if (ab){
+    var row = ab.closest("[data-av]"), id = row.getAttribute("data-av"), c = CTRL.avulsos[id] = CTRL.avulsos[id] || { status: "ativo", modo: "normal" };
+    var list = Array.isArray(c.aromas) ? c.aromas.slice() : aromasBase(id), act0 = ab.getAttribute("data-aract");
+    if (act0 === "rm") list.splice(+ab.getAttribute("data-ari"), 1);
+    else if (act0 === "add"){
+      var nv = (row.querySelector("[data-arnew]").value || "").trim().replace(/\s+/g, " ");
+      if (!nv) return;
+      if (list.some(function(x){ return x.toLowerCase() === nv.toLowerCase(); })) return;
+      list.push(nv);
+    }
+    if (act0 === "reset") delete c.aromas;
+    else if (JSON.stringify(list) === JSON.stringify(aromasBase(id))) delete c.aromas;
+    else c.aromas = list;
+    touch(); renderAdmin(); return;
+  }
+  var fb = e.target.closest("[data-fract]");
+  if (fb){ if (!confirmDel(fb)) return; freteRows().splice(+fb.closest("[data-fri]").getAttribute("data-fri"), 1); touch(); renderAdmin(); return; }
   var b = e.target.closest("[data-act]"); if (!b) return;
   var pan = b.closest("[data-k]"); if (!pan) return;
   var i = +pan.getAttribute("data-k"), k = CTRL.kits[i], act = b.getAttribute("data-act");
@@ -1849,6 +1923,18 @@ function adminChange(e){
   var el = e.target, v = el.type === "checkbox" ? el.checked : el.value;
   var pan = el.closest("[data-k]"), av = el.closest("[data-av]");
   if (el.id === "adm-notrack"){ try { if (v) localStorage.setItem("md-nao-registrar", "1"); else localStorage.removeItem("md-nao-registrar"); } catch(err){} return; }
+  if (el.hasAttribute("data-arnew")) return;
+  if (el.hasAttribute("data-frf")){
+    var r = freteRows()[+el.closest("[data-fri]").getAttribute("data-fri")], ff = el.getAttribute("data-frf");
+    if (ff === "city") r.city = String(v).trim();
+    else if (ff === "fee") r.fee = num(v);
+    else if (ff === "freeAbove") r.freeAbove = num(v);
+    else if (ff === "on"){
+      if (v){ r.freeAbove = r.freeAboveSalvo != null ? r.freeAboveSalvo : (r.freeAbove != null ? r.freeAbove : 50); }
+      else { if (r.freeAbove != null) r.freeAboveSalvo = r.freeAbove; r.freeAbove = null; }
+    }
+    touch(); renderAdmin(); return;
+  }
   if (el.getAttribute("data-b") === "dadosUrl"){ CTRL.dadosUrl = String(v).trim(); touch(); renderAdmin(); return; }
   if (el.hasAttribute("data-b")){ var f = el.getAttribute("data-b"); if (f === "montarKit") CTRL.montarKit = v; else CTRL.black[f] = f === "ateOff" ? (num(v) || 30) : v; }
   else if (el.hasAttribute("data-fr")){ CTRL.black.freteGratisAcima[el.getAttribute("data-fr")] = num(v); }
